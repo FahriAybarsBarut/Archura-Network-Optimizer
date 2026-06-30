@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ArchuraNetworkOptimizer.App/ArchuraNetworkOptimizer.App.csproj" />
+    <Project Path="src/ArchuraNetworkOptimizer/ArchuraNetworkOptimizer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArchuraNetworkOptimizer.Tests/ArchuraNetworkOptimizer.Tests.csproj" />
+  </Folder>
+</Solution>

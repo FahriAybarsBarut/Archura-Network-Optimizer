@@ -1,0 +1,480 @@
+{
+  "version": "1.0.0",
+  "country": "TR",
+  "lastUpdated": "2026-05-29",
+  "disclaimer": "Operator profiles are starting presets only. Always run diagnostics before applying changes.",
+  "profiles": [
+    {
+      "id": "turk-telekom-vdsl",
+      "displayName": "Turk Telekom VDSL",
+      "category": ["Fixed", "VDSL", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["208.67.222.222", "208.67.220.220", "94.140.14.14", "94.140.15.15"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "TestAndSuggest",
+      "commonIssues": [
+        "Yogun saatlerde routing ve paket kaybi degisebilir.",
+        "VDSL/PPPoE yapida MTU uyumsuzlugu gorulebilir.",
+        "CGNAT oyunlarda NAT type sorununa yol acabilir."
+      ],
+      "gamingNotes": [
+        "Once gateway ping, sonra oyun sunucusu testi yapin.",
+        "Gateway kaybi varsa modem/hat/Wi-Fi kalitesini kontrol edin.",
+        "Oyun hedefinde split tunneling tercih edin."
+      ],
+      "downloadNotes": [
+        "Tekli ve coklu baglanti throughput testleri birlikte yapilmali.",
+        "DNS degisimi tek basina hiz garantisi vermez."
+      ],
+      "dpiBypassNotes": [
+        "Sistem geneli DPI bypass jitter artirabilir, uygulama bazli tunel onerilir."
+      ],
+      "cgnatNotes": [
+        "WAN IP ile public IP farkliysa CGNAT ihtimali yuksektir."
+      ],
+      "suggestedTests": [
+        "GatewayPing",
+        "PacketLoss",
+        "DnsBenchmark",
+        "MtuDiscovery",
+        "GameServerTest",
+        "CgnatCheck",
+        "Bufferbloat"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Generic TR operator preset, measurement required."
+    },
+    {
+      "id": "turk-telekom-fiber",
+      "displayName": "Turk Telekom Fiber",
+      "category": ["Fixed", "Fiber", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["208.67.222.222", "208.67.220.220", "94.140.14.14", "94.140.15.15"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "DoNotChangeWithoutTest",
+      "commonIssues": [
+        "Fiber olmasina ragmen yogun saat routing etkilenebilir.",
+        "MTU rastgele degistirilmemeli, test sonucu beklenmeli."
+      ],
+      "gamingNotes": [
+        "IPv6 aciksa dual-stack testini ayrica olcun.",
+        "CGNAT kontrolu NAT type problemleri icin onerilir."
+      ],
+      "downloadNotes": [
+        "Throughput, DNS benchmark ve routing testleri birlikte degerlendirilmeli."
+      ],
+      "dpiBypassNotes": [
+        "Sistem geneli bypass yerine uygulama bazli split tunneling tercih edin."
+      ],
+      "cgnatNotes": [
+        "Public IP tipi operator politikasina gore degisebilir."
+      ],
+      "suggestedTests": [
+        "DnsBenchmark",
+        "PacketLoss",
+        "GameServerTest",
+        "Bufferbloat",
+        "CgnatCheck"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Fiber profile baseline, test-first."
+    },
+    {
+      "id": "turknet-vdsl",
+      "displayName": "TurkNet VDSL",
+      "category": ["Fixed", "VDSL", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "9.9.9.9", "149.112.112.112", "8.8.8.8", "8.8.4.4"],
+      "alternativeDnsCandidates": ["208.67.222.222", "208.67.220.220", "94.140.14.14", "94.140.15.15"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "VdslPppoeLikely",
+      "commonIssues": [
+        "VDSL ve PPPoE kombinasyonunda MTU test-first gereklidir.",
+        "IPv6 ve CGNAT durumu bolgeye gore degisebilir."
+      ],
+      "gamingNotes": [
+        "Oyun profili oncesi routing ve jitter testi yapin."
+      ],
+      "downloadNotes": [
+        "DNS benchmark sonrasi indirme testini tekrar edin."
+      ],
+      "dpiBypassNotes": [
+        "Agir sistem geneli tuneller throughput kaybina neden olabilir."
+      ],
+      "cgnatNotes": [
+        "NAT type sorunlarinda CGNAT kontrolu gereklidir."
+      ],
+      "suggestedTests": [
+        "MtuDiscovery",
+        "DnsBenchmark",
+        "PacketLoss",
+        "GameServerTest",
+        "CgnatCheck"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "TurkNet VDSL baseline profile."
+    },
+    {
+      "id": "turknet-gigafiber",
+      "displayName": "TurkNet GigaFiber",
+      "category": ["Fixed", "Fiber"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "FiberDefault",
+      "commonIssues": [
+        "Fiber hatlarda MTU genelde degistirilmez, yine de test-first izlenir."
+      ],
+      "gamingNotes": [
+        "DNS benchmark + jitter testi oyun stabilitesi icin onemlidir."
+      ],
+      "downloadNotes": [
+        "Yuksek hizlarda bufferbloat etkisi upload sirasinda kontrol edilmelidir.",
+        "Throughput testi tekli ve coklu baglantiyla yapilmalidir."
+      ],
+      "dpiBypassNotes": [
+        "Sistem geneli bypass yerine uygulama bazli tunelleme onerilir."
+      ],
+      "cgnatNotes": [
+        "Public IP durumu kontrol edilmeden NAT cikarimi yapilmaz."
+      ],
+      "suggestedTests": [
+        "Throughput",
+        "Bufferbloat",
+        "DnsBenchmark",
+        "GameServerTest",
+        "PacketLoss"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "TurkNet GigaFiber baseline profile."
+    },
+    {
+      "id": "superonline-fiber",
+      "displayName": "Superonline Fiber",
+      "category": ["Fixed", "Fiber", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "9.9.9.9", "149.112.112.112", "8.8.8.8", "8.8.4.4"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "DoNotChangeWithoutTest",
+      "commonIssues": [
+        "CGNAT/NAT type etkisi oyunlarda degisebilir.",
+        "MTU rastgele degistirilmemelidir."
+      ],
+      "gamingNotes": [
+        "NAT type sorunu varsa operatorle gorusme opsiyonu sunulmalidir.",
+        "Game server + DNS benchmark birlikte calistirilmali."
+      ],
+      "downloadNotes": [
+        "Yogun saatte throughput dalgalanmasi olabilir."
+      ],
+      "dpiBypassNotes": [
+        "Tunel katmanlari oyunlarda jitter yaratabilir."
+      ],
+      "cgnatNotes": [
+        "Port forwarding ve P2P problemleri CGNAT kaynakli olabilir."
+      ],
+      "suggestedTests": [
+        "CgnatCheck",
+        "DnsBenchmark",
+        "GameServerTest",
+        "PacketLoss",
+        "Bufferbloat"
+      ],
+      "riskLevel": "Medium",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Superonline fiber baseline profile."
+    },
+    {
+      "id": "vodafone-net",
+      "displayName": "Vodafone Net",
+      "category": ["Fixed", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["208.67.222.222", "208.67.220.220", "94.140.14.14", "94.140.15.15"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "Auto",
+      "mtuStrategy": "TestAndSuggest",
+      "commonIssues": [
+        "Bolgeye gore routing ve DNS performansi degisebilir."
+      ],
+      "gamingNotes": [
+        "Gateway disinda kayip varsa ISP routing ihtimali raporlanmalidir."
+      ],
+      "downloadNotes": [
+        "DNS benchmark zorunlu onerilir."
+      ],
+      "dpiBypassNotes": [
+        "Cok katmanli tuneller throughput kaybi yaratabilir."
+      ],
+      "cgnatNotes": [
+        "CGNAT kontrolu NAT type sorunlarini aciklamada yardimci olur."
+      ],
+      "suggestedTests": [
+        "DnsBenchmark",
+        "PacketLoss",
+        "CgnatCheck",
+        "Bufferbloat",
+        "Throughput"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Vodafone Net baseline profile."
+    },
+    {
+      "id": "millenicom",
+      "displayName": "Millenicom",
+      "category": ["Fixed", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "9.9.9.9", "149.112.112.112", "8.8.8.8", "8.8.4.4"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "TestAndSuggest",
+      "commonIssues": [
+        "Altyapi TT veya farkli saglayici olabileceginden performans degisken olabilir."
+      ],
+      "gamingNotes": [
+        "Altyapi tipi diagnostics ile dogrulanmadan agresif ayar yapmayin."
+      ],
+      "downloadNotes": [
+        "Yogun saat testleri throughput davranisini daha iyi gosterir."
+      ],
+      "dpiBypassNotes": [
+        "DPI bypass modlari oyun ve indirmede farkli sonuclar verebilir."
+      ],
+      "cgnatNotes": [
+        "CGNAT kontrolu ve WAN/public IP karsilastirmasi onerilir."
+      ],
+      "suggestedTests": [
+        "DnsBenchmark",
+        "PacketLoss",
+        "MtuDiscovery",
+        "Throughput",
+        "CgnatCheck"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Millenicom generic profile."
+    },
+    {
+      "id": "netspeed",
+      "displayName": "Netspeed",
+      "category": ["Fixed", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "TestAndSuggest",
+      "commonIssues": [
+        "Altyapi tipi degisken olabilir; VDSL/Fiber test-first."
+      ],
+      "gamingNotes": [
+        "Paket kaybi ayrimi gateway/ISP/hedef olarak raporlanmalidir."
+      ],
+      "downloadNotes": [
+        "DNS benchmark ve throughput beraber degerlendirilmelidir."
+      ],
+      "dpiBypassNotes": [
+        "Sistem geneli bypass yerine hedefe ozel tunel tercih edilmelidir."
+      ],
+      "cgnatNotes": [
+        "CGNAT olasiligi NAT type etkileyebilir."
+      ],
+      "suggestedTests": [
+        "DnsBenchmark",
+        "PacketLoss",
+        "MtuDiscovery",
+        "GameServerTest",
+        "CgnatCheck"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Netspeed generic profile."
+    },
+    {
+      "id": "comnet",
+      "displayName": "Comnet",
+      "category": ["Fixed", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "9.9.9.9", "149.112.112.112", "8.8.8.8", "8.8.4.4"],
+      "alternativeDnsCandidates": ["208.67.222.222", "208.67.220.220", "94.140.14.14", "94.140.15.15"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "TestAndSuggest",
+      "commonIssues": [
+        "Oyun bazli routing farkliliklari gorulebilir."
+      ],
+      "gamingNotes": [
+        "Game server profile testleri operator seciminden sonra tekrarlanmalidir."
+      ],
+      "downloadNotes": [
+        "DNS benchmark sonucu tutarli degilse otomatik degisim yapmayin."
+      ],
+      "dpiBypassNotes": [
+        "Tunel katmanlari disinda direkt routing performansi da olculmelidir."
+      ],
+      "cgnatNotes": [
+        "CGNAT kontrolu NAT type ve voice chat sorunlari icin faydalidir."
+      ],
+      "suggestedTests": [
+        "GameServerTest",
+        "DnsBenchmark",
+        "MtuDiscovery",
+        "PacketLoss",
+        "CgnatCheck"
+      ],
+      "riskLevel": "Low",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Comnet generic profile."
+    },
+    {
+      "id": "kablonet-docsis",
+      "displayName": "Kablonet DOCSIS",
+      "category": ["Fixed", "DOCSIS", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "Auto",
+      "mtuStrategy": "DocsisDefault",
+      "commonIssues": [
+        "DOCSIS altyapida yogun saatlerde ping ve paket kaybi artabilir.",
+        "Upload sirasinda bufferbloat etkisi daha belirgin olabilir."
+      ],
+      "gamingNotes": [
+        "Jitter testi ve upload altinda ping olcumu onceliklidir."
+      ],
+      "downloadNotes": [
+        "Throughput testi yuksek yogunluk saatlerinde tekrarlanmalidir."
+      ],
+      "dpiBypassNotes": [
+        "Sistem geneli tunel kullanimi throughput kaybina neden olabilir."
+      ],
+      "cgnatNotes": [
+        "CGNAT oldugunda port yonlendirme kisitli olabilir."
+      ],
+      "suggestedTests": [
+        "Bufferbloat",
+        "UploadLoadPing",
+        "DnsBenchmark",
+        "PacketLoss",
+        "GameServerTest"
+      ],
+      "riskLevel": "Medium",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "DOCSIS focused profile with bufferbloat emphasis."
+    },
+    {
+      "id": "turkcell-mobile",
+      "displayName": "Turkcell Mobil",
+      "category": ["Mobile", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "MobileDefault",
+      "commonIssues": [
+        "Mobil performans sinyal gucu ve baz yogunluguna baglidir.",
+        "CGNAT ve NAT type etkileri gorulebilir."
+      ],
+      "gamingNotes": [
+        "Agresif MTU/TCP onerilmez; once sinyal ve lokasyon kontrol edilmelidir.",
+        "Band lock benzeri ayarlar kullanici cihazinda manuel yapilmalidir."
+      ],
+      "downloadNotes": [
+        "DNS degisimi her zaman etkili olmayabilir, benchmark zorunludur."
+      ],
+      "dpiBypassNotes": [
+        "Mobilde sistem geneli bypass ek gecikme olusturabilir."
+      ],
+      "cgnatNotes": [
+        "Mobilde CGNAT olasiligi yuksektir."
+      ],
+      "suggestedTests": [
+        "MobileLatency",
+        "DnsBenchmark",
+        "GameServerTest",
+        "CgnatCheck",
+        "Bufferbloat"
+      ],
+      "riskLevel": "Medium",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Turkcell mobile baseline profile."
+    },
+    {
+      "id": "vodafone-tr-mobile",
+      "displayName": "Vodafone TR Mobil",
+      "category": ["Mobile", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "MobileDefault",
+      "commonIssues": [
+        "Paket kaybi lokasyon ve sinyal kalitesine bagli degisebilir."
+      ],
+      "gamingNotes": [
+        "Gateway yerine mobil latency odakli testler agirlikli kullanilmalidir."
+      ],
+      "downloadNotes": [
+        "Bufferbloat ve upload testleri mobilde daha belirgin fark yaratir."
+      ],
+      "dpiBypassNotes": [
+        "Sistem geneli bypass kullanimi mobilde her zaman iyi sonuc vermez."
+      ],
+      "cgnatNotes": [
+        "CGNAT olasiligi yuksek olabilir."
+      ],
+      "suggestedTests": [
+        "MobileLatency",
+        "DnsBenchmark",
+        "Bufferbloat",
+        "UploadLoadPing",
+        "CgnatCheck"
+      ],
+      "riskLevel": "Medium",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Vodafone TR mobile baseline profile."
+    },
+    {
+      "id": "turk-telekom-mobile",
+      "displayName": "Turk Telekom Mobil",
+      "category": ["Mobile", "CGNATLikely"],
+      "defaultDnsCandidates": ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"],
+      "alternativeDnsCandidates": ["94.140.14.14", "94.140.15.15", "208.67.222.222", "208.67.220.220"],
+      "dohPreference": "TestFirst",
+      "ipv6Recommendation": "TestFirst",
+      "mtuStrategy": "MobileDefault",
+      "commonIssues": [
+        "Mobil cekim kalitesi ve baz yogunlugu performansi belirler."
+      ],
+      "gamingNotes": [
+        "Game server test + jitter birlikte olculmelidir.",
+        "CGNAT/NAT type kontrolleri oyun baglantisi icin onemlidir."
+      ],
+      "downloadNotes": [
+        "DNS benchmark mobilde de test-first olmalidir."
+      ],
+      "dpiBypassNotes": [
+        "Mobilde ek tunel katmanlari pingi artirabilir."
+      ],
+      "cgnatNotes": [
+        "CGNAT uygulama tarafindan kaldirilamaz."
+      ],
+      "suggestedTests": [
+        "MobileLatency",
+        "DnsBenchmark",
+        "GameServerTest",
+        "CgnatCheck",
+        "Bufferbloat"
+      ],
+      "riskLevel": "Medium",
+      "lastUpdated": "2026-05-29",
+      "sourceNotes": "Turk Telekom mobile baseline profile."
+    }
+  ]
+}

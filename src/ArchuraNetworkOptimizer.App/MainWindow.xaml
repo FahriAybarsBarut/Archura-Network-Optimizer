@@ -1,0 +1,352 @@
+<Window x:Class="ArchuraNetworkOptimizer.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Archura Network Optimizer"
+        Width="1540"
+        Height="940"
+        MinWidth="1260"
+        MinHeight="780"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="16" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="#111A24"
+                BorderBrush="{StaticResource Brush.Border}"
+                BorderThickness="1"
+                Padding="18"
+                CornerRadius="6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="ARCHURA NETWORK OPTIMIZER"
+                               FontFamily="Bahnschrift SemiBold"
+                               FontSize="24"
+                               Foreground="{StaticResource Brush.Text}" />
+                    <TextBlock Margin="0,6,0,0"
+                               Text="Ag Optimizasyonu | Gercekci Beklenti Kurali: Fiziksel limitler asilmadan yerel ayarlar optimize edilir."
+                               FontSize="12"
+                               Foreground="{StaticResource Brush.TextMuted}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Border Margin="0,0,12,0"
+                            Padding="8,6"
+                            BorderBrush="{StaticResource Brush.Success}"
+                            BorderThickness="1"
+                            Background="#17351E"
+                            CornerRadius="3">
+                        <TextBlock Text="STABLE UI BUILD"
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="11"
+                                   Foreground="{StaticResource Brush.Success}" />
+                    </Border>
+                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                            Content="Rapor Olustur"
+                            Command="{Binding GenerateReportCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="360" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="450" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitleStyle}" Text="Operator Profili" />
+                            <TextBlock Style="{StaticResource CardSubTitleStyle}"
+                                       Text="Profil kesin sonuc vermez. Once tanilama, sonra onayli uygulama." />
+
+                            <TextBlock Style="{StaticResource MetricLabelStyle}" Text="Operator sec" />
+                            <ComboBox Margin="0,4,0,12"
+                                      Style="{StaticResource ComboBoxStyleStrong}"
+                                      ItemsSource="{Binding OperatorOptions}"
+                                      SelectedItem="{Binding SelectedOperator}" />
+
+                            <TextBlock Style="{StaticResource MetricLabelStyle}" Text="Altyapi tipi" />
+                            <ComboBox Margin="0,4,0,12"
+                                      Style="{StaticResource ComboBoxStyleStrong}"
+                                      ItemsSource="{Binding InfrastructureOptions}"
+                                      SelectedItem="{Binding SelectedInfrastructure}" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Content="Profili Uygula"
+                                        Command="{Binding ApplyOperatorProfileCommand}" />
+                                <Button Grid.Column="2"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Content="Sadece Oneriler"
+                                        Command="{Binding ShowOperatorSuggestionsCommand}" />
+                            </Grid>
+
+                            <Button Margin="0,8,0,0"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="Profili Diagnostics ile Dogrula"
+                                    Command="{Binding VerifyOperatorCommand}" />
+                            <Button Margin="0,8,0,0"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="Ozel Operator Profili Olustur"
+                                    Command="{Binding CreateCustomProfileCommand}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitleStyle}" Text="Hizli Aksiyonlar" />
+                            <ItemsControl ItemsSource="{Binding QuickActions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Margin="0,0,0,8"
+                                                Command="{Binding DataContext.RunQuickActionCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsDestructive}" Value="True">
+                                                            <Setter Property="Background" Value="{StaticResource Brush.Danger}" />
+                                                            <Setter Property="BorderBrush" Value="#FE4D4D" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="56" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="48"
+                                                        Height="38"
+                                                        CornerRadius="0"
+                                                        Background="#0F1722"
+                                                        BorderBrush="{StaticResource Brush.Border}"
+                                                        BorderThickness="1"
+                                                        HorizontalAlignment="Left"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"
+                                                               FontFamily="Cascadia Mono SemiBold"
+                                                               FontSize="11"
+                                                               Text="{Binding Code}" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock FontFamily="Bahnschrift SemiBold"
+                                                               FontSize="13"
+                                                               Text="{Binding Title}" />
+                                                    <TextBlock Foreground="{StaticResource Brush.TextMuted}"
+                                                               FontSize="11"
+                                                               Text="{Binding Subtitle}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitleStyle}" Text="Genel Durum" />
+                            <TextBlock Style="{StaticResource CardSubTitleStyle}"
+                                       Text="Sistemde ne degisecegi her zaman acikca listelenir. Geri alma plani zorunludur." />
+
+                            <ItemsControl ItemsSource="{Binding GeneralMetrics}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="2" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,10,10"
+                                                Padding="10"
+                                                Background="#1A2532"
+                                                BorderBrush="{StaticResource Brush.Border}"
+                                                BorderThickness="1"
+                                                CornerRadius="3">
+                                            <StackPanel>
+                                                <TextBlock Style="{StaticResource MetricLabelStyle}" Text="{Binding Label}" />
+                                                <TextBlock Margin="0,4,0,0" Style="{StaticResource MetricValueStyle}" Text="{Binding Value}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitleStyle}" Text="Testler" />
+                            <TextBlock Style="{StaticResource CardSubTitleStyle}"
+                                       Text="Paket kaybini gateway/ISP/hedef ayrimina gore yorumlar. Sahte ping vaadi yoktur." />
+
+                            <ItemsControl ItemsSource="{Binding TestActions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Margin="0,0,0,8"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Command="{Binding DataContext.RunTestCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="74" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="64"
+                                                        Height="36"
+                                                        CornerRadius="0"
+                                                        BorderBrush="{StaticResource Brush.Warning}"
+                                                        BorderThickness="1"
+                                                        Background="#2C1E0B">
+                                                    <TextBlock HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"
+                                                               FontFamily="Cascadia Mono SemiBold"
+                                                               FontSize="11"
+                                                               Foreground="{StaticResource Brush.Warning}"
+                                                               Text="{Binding Code}" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock FontFamily="Bahnschrift SemiBold"
+                                                               FontSize="13"
+                                                               Text="{Binding Title}" />
+                                                    <TextBlock Foreground="{StaticResource Brush.TextMuted}"
+                                                               FontSize="11"
+                                                               Text="{Binding Subtitle}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <TextBlock DockPanel.Dock="Left"
+                                           Style="{StaticResource CardTitleStyle}"
+                                           Margin="0"
+                                           Text="Arka Plan Ag Kullanimi" />
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Margin="0,0,8,0"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Content="Yenile"
+                                            Command="{Binding RefreshProcessesCommand}" />
+                                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                                            Content="Disa Aktar"
+                                            Command="{Binding ExportProcessesCommand}" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <DataGrid Style="{StaticResource DataGridStyleStrong}"
+                                      ItemsSource="{Binding Processes}"
+                                      AutoGenerateColumns="False"
+                                      Height="300">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="110" />
+                                    <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="58" />
+                                    <DataGridTextColumn Header="Down" Binding="{Binding DownloadBytesPerSec, StringFormat={}{0:N0} B/s}" Width="110" />
+                                    <DataGridTextColumn Header="Up" Binding="{Binding UploadBytesPerSec, StringFormat={}{0:N0} B/s}" Width="98" />
+                                    <DataGridTextColumn Header="Conn" Binding="{Binding ConnectionCount}" Width="58" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="0,16,0,0" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitleStyle}" Text="Oneriler" />
+                            <ItemsControl ItemsSource="{Binding Recommendations}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,10"
+                                                Padding="10"
+                                                Background="#1A2532"
+                                                BorderBrush="{StaticResource Brush.Border}"
+                                                BorderThickness="1"
+                                                CornerRadius="3">
+                                            <StackPanel>
+                                                <TextBlock TextWrapping="Wrap"
+                                                           FontSize="12"
+                                                           Text="{Binding Text}" />
+                                                <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                                    <Border Style="{StaticResource TagBorderStyle}">
+                                                        <TextBlock FontSize="11" Foreground="{StaticResource Brush.Success}" Text="{Binding Impact, StringFormat=Etki: {0}}" />
+                                                    </Border>
+                                                    <Border Style="{StaticResource TagBorderStyle}">
+                                                        <TextBlock FontSize="11" Foreground="{StaticResource Brush.Warning}" Text="{Binding Risk, StringFormat=Risk: {0}}" />
+                                                    </Border>
+                                                    <Border Style="{StaticResource TagBorderStyle}">
+                                                        <TextBlock FontSize="11" Foreground="{StaticResource Brush.Text}" Text="{Binding Reversible, StringFormat=Geri alinabilir: {0}}" />
+                                                    </Border>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="4"
+                BorderBrush="{StaticResource Brush.Border}"
+                BorderThickness="1"
+                Background="#111A24"
+                CornerRadius="4"
+                Padding="12,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="12"
+                           Foreground="{StaticResource Brush.TextMuted}"
+                           Text="{Binding StatusLine}" />
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           Foreground="{StaticResource Brush.TextMuted}"
+                           Text="{Binding LastReportTime, StringFormat=Son guncelleme: {0}}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
